@@ -1,0 +1,15 @@
+{
+  "name": "imgmanifest-cli",
+  "version": "0.1.0",
+  "description": "Hash image assets and emit a manifest for cache busting.",
+  "type": "module",
+  "bin": {
+    "imgmanifest": "./src/cli.ts"
+  },
+  "author": "W. Bennett",
+  "license": "MIT",
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  }
+}
