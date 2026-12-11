@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildManifest, diffManifests, parseManifest, serializeManifest } from "../src/manifest.ts";
-import { parseArgs } from "../src/cli.ts";
+import { parseArgs, run } from "../src/cli.ts";
 
 async function makeTree(): Promise<string> {
   const root = await mkdtemp(path.join(tmpdir(), "imgmanifest-"));
@@ -88,4 +88,14 @@ test("parseArgs reads flags and one positional directory", () => {
   assert.equal(options.pretty, true);
   assert.equal(options.check, true);
   assert.throws(() => parseArgs([]), /usage/);
+});
+
+test("check mode returns 1 when the manifest is missing", async () => {
+  const root = await makeTree();
+  try {
+    const code = await run([root, "--out", path.join(root, "absent.json"), "--check"]);
+    assert.equal(code, 1);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
